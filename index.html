@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هوش مصنوعی هری</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode rtl">
+
+<!-- ===== صفحه اصلی ===== -->
+<div id="mainPage" class="page active">
+    <div class="container">
+        <!-- دکمه تنظیمات (گوشه بالا سمت چپ) -->
+        <button id="settingsIcon" class="settings-icon" style="position: absolute; top: 20px; left: 20px; background: none; border: none; font-size: 2rem; cursor: pointer;">
+            ⚙️
+        </button>
+
+        <!-- عنوان اصلی -->
+        <h1 id="mainTitle">به هوش مصنوعی هری خوش آمدید</h1>
+        
+        <!-- زیرنویس -->
+        <p id="mainSubtitle" class="subtitle">برای شروع تجربه‌ای جذاب و مفرح، یکی از این شخصیت‌ها را انتخاب کنید</p>
+
+        <!-- دکمه‌های شخصیت‌ها -->
+        <div class="personalities">
+            <button class="personality-btn angry" data-personality="angry">خشمگین</button>
+            <button class="personality-btn sad" data-personality="sad">غمگین</button>
+            <button class="personality-btn normal" data-personality="normal">عادی</button>
+            <button class="personality-btn funny" data-personality="funny">شوخ</button>
+        </div>
+
+        <!-- متن سازنده -->
+        <p id="creatorText" class="creator">سازنده: پوریا رزاقی</p>
+    </div>
+</div>
+
+<!-- ===== صفحه چت ===== -->
+<div id="chatPage" class="page">
+    <div class="container">
+        <!-- هدر چت -->
+        <div class="chat-header">
+            <div class="left">
+                <button id="homeBtn" class="home-btn">🏠</button>
+                <span id="aiStatus" class="ai-status">هری - عادی</span>
+            </div>
+            <div class="right">
+                <span id="chatCreator" class="creator-text">سازنده: پوریا رزاقی</span>
+            </div>
+        </div>
+
+        <!-- منطقه پیام‌ها -->
+        <div id="messagesArea" class="messages-area">
+            <!-- پیام‌ها اینجا قرار می‌گیرند -->
+        </div>
+
+        <!-- ایندیکیتور تایپ کردن -->
+        <div id="typingIndicator" class="typing-indicator">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- منطقه ورودی -->
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="پیام خود را بنویسید...">
+            <button id="sendBtn" class="send-btn">ارسال</button>
+            <button id="micBtn" class="mic-btn">🎤</button>
+            <button id="keywordsBtn" class="keywords-btn" title="کلمات کلیدی">🔑</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== مودال تنظیمات ===== -->
+<div id="settingsModal" class="settings-modal">
+    <div class="settings-content">
+        <h2>تنظیمات</h2>
+        
+        <div class="settings-group">
+            <label for="aiNameInput">اسم هوش مصنوعی</label>
+            <input type="text" id="aiNameInput" placeholder="هری">
+        </div>
+        
+        <div class="settings-group">
+            <label for="themeSelect">تم سایت</label>
+            <select id="themeSelect">
+                <option value="light">روشن</option>
+                <option value="dark">تیره</option>
+            </select>
+        </div>
+        
+        <div class="settings-group">
+            <label for="languageSelect">زبان</label>
+            <select id="languageSelect">
+                <option value="fa">فارسی</option>
+                <option value="en">English</option>
+                <option value="zh">中文 (چینی)</option>
+                <option value="fr">Français (فرانسوی)</option>
+                <option value="es">Español (اسپانیایی)</option>
+                <option value="it">Italiano (ایتالیایی)</option>
+                <option value="hi">हिन्दी (هندی)</option>
+                <option value="ar">العربية (عربی)</option>
+            </select>
+        </div>
+        
+        <button id="settingsClose" class="settings-close">ذخیره و بستن</button>
+    </div>
+</div>
+
+<!-- ===== مودال کلمات کلیدی ===== -->
+<div id="keywordsModal" class="keywords-modal">
+    <div class="keywords-content">
+        <h2>🔑 کلمات کلیدی</h2>
+        <p class="keywords-subtitle">روی هر کلمه کلیک کن تا ارسال بشه:</p>
+        <div id="keywordsList" class="keywords-list">
+            <!-- کلمات کلیدی توسط جاوااسکریپت ساخته میشن -->
+        </div>
+        <button id="keywordsClose" class="keywords-close">بستن</button>
+    </div>
+</div>
+
+<script src="translations.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

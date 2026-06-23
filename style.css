@@ -1,0 +1,733 @@
+/* style.css - استایل کامل پروژه با مودال کلمات کلیدی */
+
+/* ===== تنظیمات عمومی ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    direction: ltr;
+}
+
+body.rtl {
+    direction: rtl;
+}
+
+/* ===== تم روشن (پیشفرض) ===== */
+body.light-mode {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+body.light-mode .container {
+    background-color: #f5f5f5;
+}
+
+body.light-mode .header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+body.light-mode .message.user {
+    background-color: #4CAF50;
+    color: white;
+}
+
+body.light-mode .message.ai {
+    color: #000000;
+}
+
+body.light-mode .settings-icon {
+    color: #000000;
+}
+
+body.light-mode .input-area {
+    background-color: #ffffff;
+    border-top: 2px solid #e0e0e0;
+}
+
+body.light-mode input, 
+body.light-mode textarea {
+    background-color: #f5f5f5;
+    color: #000000;
+    border: 1px solid #ddd;
+}
+
+body.light-mode .personality-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #ddd;
+}
+
+body.light-mode .personality-btn.selected {
+    border-color: #000000;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* ===== تم تیره ===== */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+body.dark-mode .container {
+    background-color: #2d2d2d;
+}
+
+body.dark-mode .header {
+    background-color: #1a1a1a;
+    border-bottom: 2px solid #3d3d3d;
+}
+
+body.dark-mode .message.user {
+    background-color: #4CAF50;
+    color: white;
+}
+
+body.dark-mode .message.ai {
+    color: #ffffff;
+}
+
+body.dark-mode .settings-icon {
+    color: #ffffff;
+}
+
+body.dark-mode .input-area {
+    background-color: #1a1a1a;
+    border-top: 2px solid #3d3d3d;
+}
+
+body.dark-mode input, 
+body.dark-mode textarea {
+    background-color: #2d2d2d;
+    color: #ffffff;
+    border: 1px solid #444;
+}
+
+body.dark-mode .personality-btn {
+    background-color: #2d2d2d;
+    color: #ffffff;
+    border: 2px solid #444;
+}
+
+body.dark-mode .personality-btn.selected {
+    border-color: #ffffff;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* ===== صفحات ===== */
+.page {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* ===== صفحه اصلی (index) ===== */
+#mainPage .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+#mainPage h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+#mainPage .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.personalities {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.personality-btn {
+    padding: 20px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.personality-btn:hover {
+    transform: scale(1.05);
+}
+
+.personality-btn.angry {
+    color: #ff0000;
+    border-color: #ff0000;
+}
+
+.personality-btn.angry:hover,
+.personality-btn.angry.selected {
+    background-color: #ff0000;
+    color: white;
+}
+
+.personality-btn.sad {
+    color: #0066ff;
+    border-color: #0066ff;
+}
+
+.personality-btn.sad:hover,
+.personality-btn.sad.selected {
+    background-color: #0066ff;
+    color: white;
+}
+
+.personality-btn.normal {
+    color: #000000;
+    border-color: #000000;
+}
+
+body.dark-mode .personality-btn.normal {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.personality-btn.normal:hover,
+.personality-btn.normal.selected {
+    background-color: #000000;
+    color: white;
+}
+
+body.dark-mode .personality-btn.normal:hover,
+body.dark-mode .personality-btn.normal.selected {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.personality-btn.funny {
+    color: #b8860b;
+    border-color: #b8860b;
+}
+
+.personality-btn.funny:hover,
+.personality-btn.funny.selected {
+    background-color: #b8860b;
+    color: white;
+}
+
+.creator {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.6;
+}
+
+/* ===== صفحه چت (chat) ===== */
+#chatPage .container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* هدر چت */
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.chat-header .left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-header .home-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.chat-header .home-btn:hover {
+    background: rgba(0,0,0,0.1);
+}
+
+body.dark-mode .chat-header .home-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.chat-header .ai-status {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.chat-header .creator-text {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+/* منطقه پیام‌ها */
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 15px;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease;
+    line-height: 1.5;
+}
+
+.message.user {
+    align-self: flex-end;
+    background-color: #4CAF50;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.message.ai {
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    background-color: #f0f0f0;
+}
+
+body.dark-mode .message.ai {
+    background-color: #3d3d3d;
+}
+
+.message.ai.angry {
+    color: #ff0000;
+    background-color: #ffe6e6;
+}
+
+body.dark-mode .message.ai.angry {
+    background-color: #3d0000;
+}
+
+.message.ai.sad {
+    color: #0066ff;
+    background-color: #e6f0ff;
+}
+
+body.dark-mode .message.ai.sad {
+    background-color: #001a3d;
+}
+
+.message.ai.funny {
+    color: #b8860b;
+    background-color: #fff8e6;
+}
+
+body.dark-mode .message.ai.funny {
+    background-color: #3d2d00;
+}
+
+.message.ai.normal {
+    color: #000000;
+    background-color: #f0f0f0;
+}
+
+body.dark-mode .message.ai.normal {
+    color: #ffffff;
+    background-color: #3d3d3d;
+}
+
+/* تایپینگ ایندیکیتور */
+.typing-indicator {
+    display: none;
+    align-self: flex-start;
+    padding: 12px 18px;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    border-bottom-left-radius: 5px;
+}
+
+body.dark-mode .typing-indicator {
+    background-color: #3d3d3d;
+}
+
+.typing-indicator.active {
+    display: block;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    background-color: #999;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== منطقه ورودی ===== */
+.input-area {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.input-area button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background-color: #4CAF50;
+    color: white;
+}
+
+.input-area button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.input-area .mic-btn {
+    background-color: #2196F3;
+    padding: 10px 15px;
+    font-size: 1.2rem;
+}
+
+.input-area .mic-btn.listening {
+    background-color: #ff4444;
+    animation: pulse 1s infinite;
+}
+
+.input-area .keywords-btn {
+    background-color: #9C27B0;
+    padding: 10px 15px;
+    font-size: 1.2rem;
+}
+
+.input-area .keywords-btn:hover {
+    background-color: #7B1FA2;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ===== مودال تنظیمات ===== */
+.settings-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.settings-modal.active {
+    display: flex;
+}
+
+.settings-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+body.dark-mode .settings-content {
+    background: #2d2d2d;
+    color: white;
+}
+
+.settings-content h2 {
+    margin-bottom: 20px;
+}
+
+.settings-group {
+    margin-bottom: 20px;
+}
+
+.settings-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.settings-group input,
+.settings-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+}
+
+body.dark-mode .settings-group input,
+body.dark-mode .settings-group select {
+    background: #3d3d3d;
+    color: white;
+    border-color: #555;
+}
+
+.settings-close {
+    width: 100%;
+    padding: 10px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.settings-close:hover {
+    opacity: 0.9;
+}
+
+/* ===== مودال کلمات کلیدی ===== */
+.keywords-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.keywords-modal.active {
+    display: flex;
+}
+
+.keywords-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+body.dark-mode .keywords-content {
+    background: #2d2d2d;
+    color: white;
+}
+
+.keywords-content h2 {
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.keywords-subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.keywords-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.keyword-item {
+    padding: 10px 20px;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+    color: #333;
+}
+
+body.dark-mode .keyword-item {
+    background-color: #3d3d3d;
+    color: #fff;
+}
+
+.keyword-item:hover {
+    transform: scale(1.05);
+    background-color: #4CAF50;
+    color: white;
+}
+
+.keyword-item:active {
+    transform: scale(0.95);
+}
+
+.keywords-close {
+    width: 100%;
+    padding: 12px;
+    background: #9C27B0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.keywords-close:hover {
+    background: #7B1FA2;
+    opacity: 0.9;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 768px) {
+    #mainPage h1 {
+        font-size: 1.8rem;
+    }
+    
+    .personalities {
+        gap: 15px;
+    }
+    
+    .personality-btn {
+        padding: 15px 25px;
+        font-size: 1rem;
+        min-width: 80px;
+    }
+    
+    .message {
+        max-width: 85%;
+    }
+    
+    .chat-header .ai-status {
+        font-size: 1rem;
+    }
+    
+    .chat-header .creator-text {
+        font-size: 0.7rem;
+    }
+    
+    .input-area .keywords-btn {
+        padding: 8px 12px;
+        font-size: 1rem;
+    }
+    
+    .keywords-content {
+        padding: 20px;
+        max-width: 95%;
+    }
+    
+    .keyword-item {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .personalities {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .personality-btn {
+        width: 100%;
+    }
+    
+    .input-area {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .input-area input {
+        width: 100%;
+        order: 1;
+    }
+    
+    .input-area .send-btn {
+        order: 2;
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .input-area .mic-btn {
+        order: 3;
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .input-area .keywords-btn {
+        order: 4;
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
